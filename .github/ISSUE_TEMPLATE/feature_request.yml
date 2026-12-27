@@ -1,0 +1,18 @@
+name: Feature Request
+description: Propose a new verifier, replay option, or inspector improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What webhook debugging or security gap does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Suggested endpoint, config variable, or UI improvement
+    validations:
+      required: true

@@ -1,0 +1,11 @@
+.env
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+storage/*.sqlite*
+vendor/
+.phpunit.cache/
+.php-cs-fixer.cache
+composer.lock
+.DS_Store
+Thumbs.db

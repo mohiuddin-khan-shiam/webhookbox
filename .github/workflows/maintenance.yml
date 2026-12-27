@@ -1,0 +1,35 @@
+name: Scheduled Maintenance Check
+
+on:
+  schedule:
+    # Non-round UTC Friday morning
+    - cron: "19 7 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: json, pdo, pdo_sqlite
+          tools: composer
+          coverage: none
+
+      - name: Validate, lint, analyse, and test
+        run: |
+          composer validate --strict
+          find src public tests -name '*.php' -exec php -l {} +
+          composer install --no-interaction --no-progress --prefer-dist
+          vendor/bin/phpstan analyse --no-progress
+          vendor/bin/phpunit
+
+      - name: Audit Composer dependencies (advisory)
+        run: composer audit --no-interaction || true
