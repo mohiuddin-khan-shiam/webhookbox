@@ -177,10 +177,8 @@ final class ReplayClient
         }
 
         $statusCode = null;
-        /** @var list<string> $responseHeaders */
-        $responseHeaders = isset($http_response_header) && is_array($http_response_header)
-            ? $http_response_header
-            : [];
+        $rawHeaders = get_defined_vars()['http_response_header'] ?? null;
+        $responseHeaders = is_array($rawHeaders) ? array_values(array_filter($rawHeaders, 'is_string')) : [];
 
         if ($responseHeaders !== [] && preg_match('/^HTTP\/\d(?:\.\d)?\s+(\d{3})/i', $responseHeaders[0], $matches) === 1) {
             $statusCode = (int) $matches[1];
